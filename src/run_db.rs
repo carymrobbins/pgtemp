@@ -92,7 +92,8 @@ pub fn init_db(builder: &mut PgTempDBBuilder) -> TempDir {
     cmd.args(["-D", data_dir_str])
         .arg("-N") // no fsync, starts slightly faster
         .args(["--username", &user])
-        .args(["--pwfile", pwfile_str]);
+        .args(["--pwfile", pwfile_str])
+        .args(["-E", "UTF-8", "--lc-collate=en_US.UTF-8", "--lc-ctype=en_US.UTF-8"]);
 
     // TODO: supply postgres install location in builder struct
     let initdb_output = cmd
